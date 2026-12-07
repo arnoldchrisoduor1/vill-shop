@@ -85,18 +85,12 @@ services:
       - "127.0.0.1:19101:9001"
 
   minio-setup:
-    image: minio/mc:latest
+    image: alpine:3.20
     depends_on:
       minio:
         condition: service_started
-    entrypoint: >
-      /bin/sh -c "
-      sleep 5;
-      mc alias set local http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD};
-      mc mb local/villshop --ignore-existing;
-      mc anonymous set public local/villshop/products;
-      echo 'MinIO bucket ready';
-      "
+    entrypoint: ["/bin/sh", "-c", "echo 'MinIO data restored with the shop database'"]
+    restart: "no"
 
   # One-off: run migrations without starting the API
   # docker compose -f docker-compose.prod.yml run --rm migrate
